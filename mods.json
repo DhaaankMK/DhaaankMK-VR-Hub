@@ -1,0 +1,52 @@
+{
+  "app": {
+    "nome": "DhaaankMK-VR",
+    "versao": "1.5.0",
+    "arquivo": "Assets/DhaaankMK-VR.apk",
+    "tamanho": "58 MB",
+    "descricao": "Envia o giroscópio e as informações do celular para o PC. É opcional, mas é o que dá vida aos mods."
+  },
+  "mods": [
+    {
+      "nome": "BonelabMobileVR",
+      "jogo": "BONELAB",
+      "versao": "1.5.0",
+      "status": "Disponível",
+      "descricao": "BONELAB no seu headset de celular, com a tela dividida para os dois olhos e movimento de cabeça.",
+      "arquivo": "Assets/BonelabMobileVR.dll",
+      "tamanho": "99 KB",
+      "imagem": "Assets/bonelab.svg",
+      "requisitos": [
+        "MelonLoader",
+        "BoneLib",
+        "FlatPlayer",
+        "Sunshine no PC",
+        "Moonlight no celular"
+      ],
+      "instalar": "Coloque o .dll na pasta Mods do BONELAB.",
+      "atalhos": {
+        "F7": "Hand Tracking",
+        "F8": "Centralizar",
+        "F9": "Mouse ou cabeça",
+        "F10": "Modo híbrido"
+      },
+      "pagina": "https://github.com/DhaaankMK/Bonelab-Mobile-VR"
+    },
+    {
+      "nome": "Minecraft VR Mobile",
+      "jogo": "Minecraft",
+      "versao": "0.0.0",
+      "status": "Em breve",
+      "descricao": "Mod planejado para levar o Minecraft ao headset de celular.",
+      "arquivo": "",
+      "tamanho": "",
+      "imagem": "Assets/minecraft.svg",
+      "requisitos": [
+        "A definir"
+      ],
+      "instalar": "Ainda sem download.",
+      "atalhos": {},
+      "pagina": ""
+    }
+  ]
+}
