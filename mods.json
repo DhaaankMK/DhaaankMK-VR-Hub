@@ -2,7 +2,7 @@
   "app": {
     "nome": "DhaaankMK-VR",
     "versao": "1.5.0",
-    "arquivo": "Assets/DhaaankMK-VR.apk",
+    "arquivo": "https://github.com/DhaaankMK/DhaaankMK-VR-Hub/releases/latest/download/DhaaankMK-VR.apk",
     "tamanho": "58 MB",
     "descricao": "Envia o giroscópio e as informações do celular para o PC. É opcional, mas é o que dá vida aos mods."
   },
