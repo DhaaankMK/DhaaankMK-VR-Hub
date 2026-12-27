@@ -1,164 +1,131 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DhaaankMK | Mods para Mobile VR</title>
-<meta name="description" content="Baixe o app DhaaankMK-VR e mods para jogar no PC usando um headset de celular, como o Shinecon G10.">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nyvora | Seu celular vira um headset de VR</title>
+<meta name="description" content="Nyvora e mods para jogar no PC com um headset de celular. Feito por DhaaankMK.">
+<meta name="theme-color" content="#090014"><link rel="icon" href="Assets/nyvora.png">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0a26;--painel:#17123d;--linha:#352c73;--ciano:#2ef2ff;--rosa:#ff4fc8;--texto:#f2f0ff;--suave:#b4addc;color-scheme:dark}
+:root{--bg:#090014;--painel:#16062c;--linha:#3d1670;--neon:#c855ff;--lilas:#e4ccff;--texto:#fbf7ff;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--texto);font:17px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3,.btn,.marca,summary{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.15}
-a{color:var(--ciano)}
-:focus-visible{outline:3px solid var(--ciano);outline-offset:3px}
-.w{max-width:1040px;margin:auto;padding:0 20px}
-nav{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-block:18px}
-nav a{color:var(--texto);text-decoration:none}
-nav a:hover{color:var(--ciano)}
-.marca{font-size:1.4rem;font-weight:700;margin-right:auto}
-.visor{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 36px;perspective:900px}
-.lente{height:clamp(150px,30vw,340px);overflow:hidden;position:relative;border:3px solid var(--linha);border-radius:42% 18% 38% 38%;background:#080620;box-shadow:inset 0 0 60px #000}
-.lente+.lente{border-radius:18% 42% 38% 38%}
-.mundo{position:absolute;inset:-25%;transform:translate(var(--x,0),var(--y,0));transition:transform .15s}
-.mundo:before{content:"";position:absolute;left:-30%;right:-30%;top:55%;bottom:-20%;background:repeating-linear-gradient(90deg,var(--rosa) 0 1px,transparent 1px 48px),repeating-linear-gradient(var(--rosa) 0 1px,transparent 1px 28px);transform:perspective(220px) rotateX(55deg);transform-origin:top}
-.mundo:after{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;left:33%;top:24%;background:linear-gradient(var(--ciano),var(--rosa));box-shadow:0 0 50px var(--rosa)}
-.lente+.lente .mundo:after{left:31%}
-h1{font-size:clamp(2.1rem,6.5vw,4.2rem);max-width:16ch}
-.sub{color:var(--suave);max-width:56ch;margin:16px 0 26px}
-.acoes{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;background:var(--ciano);color:#0d0a26;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:14px 4px}
-.btn:hover{background:#fff}
-.btn.v{background:transparent;color:var(--texto);border:2px solid var(--linha)}
-.btn.v:hover{border-color:var(--rosa)}
+h1,h2,h3,.btn,.marca{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+a{color:var(--neon)}:focus-visible{outline:3px solid var(--lilas);outline-offset:3px}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#090014e8;border-bottom:1px solid var(--linha)}
+nav{display:flex;gap:22px;align-items:center;overflow-x:auto;padding-block:12px;white-space:nowrap}
+nav a{color:var(--lilas);text-decoration:none}nav a:hover{color:var(--neon)}
+.marca{display:flex;align-items:center;gap:8px;margin-right:auto;color:var(--texto)}
+.marca img{width:40px;height:40px;border-radius:50%}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center;gap:20px;padding-block:40px}
+h1{font-size:clamp(2rem,5.2vw,3.5rem);font-weight:800}
+.sub{color:var(--lilas);max-width:52ch;margin:18px 0 28px}
+.btn{display:inline-block;background:var(--neon);color:#12001f;font-weight:600;font-size:.9rem;text-decoration:none;padding:15px 24px;border-radius:99px;margin:0 8px 10px 0;transition:box-shadow .2s}
+.btn:hover{box-shadow:0 0 28px var(--neon)}
+.btn.v{background:none;color:var(--texto);box-shadow:inset 0 0 0 2px var(--linha)}.btn.v:hover{box-shadow:inset 0 0 0 2px var(--neon)}
+.emblema{display:grid;place-items:center;position:relative;aspect-ratio:1;max-width:500px;width:100%;margin:auto}
+.emblema img{width:100%;border-radius:50%;-webkit-mask:radial-gradient(#000 60%,transparent 71%);mask:radial-gradient(#000 60%,transparent 71%);animation:flutua 6s ease-in-out infinite}
+.emblema i{position:absolute;inset:4%;border:1px solid var(--linha);border-radius:50%}.emblema i+i{inset:-4%;opacity:.5}
+@keyframes flutua{50%{translate:0 -10px}}
 section{padding-top:80px}
-h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:18px}
-.app{background:linear-gradient(120deg,#2a1763,var(--painel));border:1px solid var(--linha);border-radius:34px 8px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.app p{max-width:52ch;color:var(--suave)}
-input{width:100%;max-width:360px;font:inherit;color:inherit;background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:10px 14px;margin-bottom:18px}
-.mod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;border-top:2px solid var(--linha);padding:28px 0}
-.mod h3{font-size:1.7rem}
-.mod p,.meta{color:var(--suave)}
-.mod img{max-width:100%;border-radius:12px;margin-bottom:12px}
-ul.req{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0}
-.req li{border:1px solid var(--linha);border-radius:8px;padding:2px 10px;font-size:.9rem}
-kbd{display:inline-block;min-width:46px;text-align:center;border:1px solid var(--ciano);border-bottom-width:3px;border-radius:6px;margin:4px 8px 4px 0;font:700 .85rem "Chakra Petch",monospace}
-ol{padding-left:22px;max-width:65ch}
-ol li{margin-bottom:10px}
-details{border-bottom:1px solid var(--linha);padding:14px 0;max-width:720px}
-summary{cursor:pointer;font-size:1.1rem}
-details p{color:var(--suave);margin-top:8px}
-footer{margin-top:80px;border-top:1px solid var(--linha);padding:28px 0 40px;color:var(--suave)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mundo{transition:none;transform:none}}
+h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:22px}
+.fluxo,.mods{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.fluxo div{border-top:3px solid var(--neon);padding-top:14px}
+.fluxo p,.suave{color:var(--lilas)}
+.nyvi{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.nyvi img{width:76px;height:76px;border-radius:50%;flex:none}
+.nyvi p{background:var(--painel);border:1px solid var(--linha);border-radius:22px 22px 22px 4px;padding:12px 18px}
+.painel,.mod{background:var(--painel);border:1px solid var(--linha);border-radius:24px;padding:24px}
+.mod{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mod img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#05000c;border-radius:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none}.tags li{border:1px solid var(--linha);border-radius:99px;padding:2px 12px;font-size:.85rem}
+.mod .btn{margin-top:auto}
+ol{padding-left:22px;max-width:68ch}li{margin-bottom:8px}li::marker{color:var(--neon)}
+kbd{display:inline-block;min-width:48px;text-align:center;border:1px solid var(--neon);border-bottom-width:3px;border-radius:8px;margin-right:10px;font-weight:700}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--linha);padding:5px}td+td{text-align:right}
+details{border-bottom:1px solid var(--linha);padding:14px 0}summary{cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;max-height:50vh;overflow:auto;font-size:.8rem;margin-top:12px}
+footer{margin-top:90px;border-top:1px solid var(--linha);padding-block:30px 50px;text-align:center;color:var(--lilas);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.emblema img{animation:none}}
 
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linha)}
-nav .aba{font:600 1rem "Chakra Petch",sans-serif;padding:4px 2px;border-bottom:3px solid transparent}
-nav .aba[aria-current]{color:var(--ciano);border-color:var(--rosa)}
-html{scroll-behavior:auto}
-section{padding-top:28px;min-height:65vh}
-section[hidden]{display:none}
-section:not([hidden]){animation:abre .35s ease}
-@keyframes abre{from{opacity:0;transform:scale(.98)}}
-.hero,.duo{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
-h1{font-size:clamp(2rem,5vw,3.4rem)}
-img.arte{width:100%;border-radius:28px 8px;display:block}
-.hero img{filter:drop-shadow(0 0 30px #7b3cff88)}
-.caixa{background:var(--painel);border:1px solid var(--linha);border-radius:18px 6px;padding:18px}
-.caixa p{color:var(--suave)}
-table{border-collapse:collapse;width:100%;max-width:520px}
-td{border-bottom:1px solid var(--linha);padding:5px 8px}
-pre{white-space:pre-wrap;max-height:60vh;overflow:auto;background:var(--painel);padding:18px;border-radius:12px;font-size:.85rem}
-.estrelas{position:fixed;inset:0;z-index:-1;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 90px 120px,#2ef2ff,transparent);background-size:160px 160px;animation:sobe 30s linear infinite}
-@keyframes sobe{to{background-position:0 -320px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.mod img.arte{max-width:260px}
-
-body{background:#07061a;background-image:radial-gradient(60vw 50vh at 10% 0,#3a1c8a55,transparent),radial-gradient(50vw 50vh at 100% 100%,#00a9c944,transparent);background-attachment:fixed}
-.grade{position:fixed;left:-50%;right:-50%;bottom:0;height:40vh;z-index:-1;pointer-events:none;opacity:.25;background:linear-gradient(var(--ciano) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,var(--ciano) 1px,transparent 1px) 0 0/60px 100%;transform:perspective(300px) rotateX(60deg);mask-image:linear-gradient(transparent,#000);animation:anda 3s linear infinite}
-@keyframes anda{to{background-position:0 40px,0 0}}
-.scan{position:fixed;left:0;right:0;top:0;height:2px;z-index:9;pointer-events:none;background:linear-gradient(90deg,transparent,var(--ciano),transparent);animation:scan 7s linear infinite;opacity:.6}
-@keyframes scan{to{transform:translateY(100vh)}}
-nav{background:#07061acc;backdrop-filter:blur(12px)}
-nav .aba{transition:.25s}
-nav .aba:hover{transform:translateY(-3px);text-shadow:0 0 12px var(--ciano)}
-h1{background:linear-gradient(90deg,#fff,var(--ciano),var(--rosa),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cor 8s linear infinite}
-@keyframes cor{to{background-position:300% 0}}
-.caixa,.app,.mod,pre,details{background:#ffffff0a;border:1px solid #2ef2ff33;border-radius:16px;backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s,border-color .25s}
-.mod,details{padding:22px;margin-bottom:14px}
-.caixa:hover,.app:hover,.mod:hover,details:hover{transform:translateY(-6px);border-color:var(--ciano);box-shadow:0 0 30px #2ef2ff44}
-section:not([hidden]) :is(.caixa,.mod,details,li,tr,p){animation:entra .6s both}
-section:not([hidden]) :nth-child(2){animation-delay:.1s}
-section:not([hidden]) :nth-child(3){animation-delay:.2s}
-section:not([hidden]) :nth-child(n+4){animation-delay:.3s}
-@keyframes entra{from{opacity:0;translate:0 24px}}
-.hero img{animation:flutua 5s ease-in-out infinite}
-.mod img.arte{animation:flutua 5s ease-in-out infinite;box-shadow:0 0 28px #2ef2ff33}
-@keyframes flutua{50%{translate:0 -12px}}
-.btn{position:relative;overflow:hidden;transition:.25s}
-.btn:hover{transform:scale(1.05);box-shadow:0 0 24px var(--ciano)}
-.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:brilho 3s infinite}
+section{padding-top:36px;min-height:70vh}section[hidden]{display:none}
+section:not([hidden]){animation:portal .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes portal{from{opacity:0;transform:scale(.94) translateY(30px);filter:blur(10px)}}
+#ceu{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.chao{position:fixed;left:-50%;right:-50%;bottom:0;height:42vh;z-index:-1;pointer-events:none;opacity:.35;background:linear-gradient(var(--neon) 2px,transparent 2px) 0 0/100% 46px,linear-gradient(90deg,var(--neon) 1px,transparent 1px) 0 0/70px 100%;transform:perspective(300px) rotateX(62deg);-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);animation:anda 1.6s linear infinite}
+@keyframes anda{to{background-position:0 46px,0 0}}
+h1{background:linear-gradient(90deg,#fff,#c855ff,#ff7ae0,#8b5cff,#fff);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cor 5s linear infinite}
+@keyframes cor{to{background-position:250% 0}}
+.emblema i{border:2px dashed var(--neon);opacity:.45;animation:gira 24s linear infinite}
+.emblema i+i{border:3px solid transparent;border-top-color:var(--neon);border-bottom-color:#ff7ae0;opacity:1;animation:gira 4s linear infinite reverse;filter:drop-shadow(0 0 10px var(--neon))}
+@keyframes gira{to{rotate:360deg}}
+.emblema{cursor:pointer;transition:transform .15s}.emblema.pulo{animation:pulo .6s}
+@keyframes pulo{30%{scale:1.12;rotate:-6deg}60%{scale:.96;rotate:5deg}}
+nav a{padding:6px 14px;border-radius:99px;transition:.25s}
+nav a:hover{transform:translateY(-2px);text-shadow:0 0 12px var(--neon)}
+nav a[aria-current]:not(.marca){background:var(--neon);color:#12001f;box-shadow:0 0 22px var(--neon);text-shadow:none}
+.btn{position:relative;overflow:hidden;transition:.25s}.btn:hover{transform:translateY(-3px) scale(1.04)}
+.btn:after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(90deg,transparent,#fffa,transparent);transform:skewX(-20deg);animation:brilho 2.8s infinite}
 @keyframes brilho{60%,100%{left:140%}}
-kbd{animation:neon 2.5s ease-in-out infinite}
-@keyframes neon{50%{box-shadow:0 0 14px var(--ciano)}}
-.redes{display:flex;gap:16px;justify-content:center;margin-bottom:14px}
-.redes a{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:96px;padding:14px;border:1px solid #2ef2ff33;border-radius:16px;color:var(--texto);text-decoration:none;transition:.3s}
-.redes a:hover{color:var(--ciano);border-color:var(--ciano);transform:translateY(-6px);box-shadow:0 0 24px #2ef2ff55}
-.redes svg{height:32px;transition:transform .4s}
-.redes a:hover svg{transform:rotate(-10deg) scale(1.2)}
-footer{text-align:center}
-</style>
-</head>
-<body>
-<div class="grade"></div><div class="scan"></div>
-<div class="estrelas"></div>
-<div class="w">
-<nav><span class="marca">DhaaankMK</span><a class="aba" href="#inicio">Início</a><a class="aba" href="#app">App</a><a class="aba" href="#mods">Mods</a><a class="aba" href="#instalar">Instalar</a><a class="aba" href="#controles">Controles</a><a class="aba" href="#ajuda">Ajuda</a><a class="aba" href="#licenca">Licença</a><a href="https://github.com/DhaaankMK">GitHub</a><a href="https://www.youtube.com/@DhaaankMK">YouTube</a></nav>
-<main>
-<section id="inicio"><div class="hero"><div><h1>Seu celular vira um headset de VR para o PC</h1><p class="sub">O PC roda o jogo, o Sunshine e o Moonlight levam a imagem ao celular e o app manda o movimento da cabeça de volta.</p><div class="acoes"><a class="btn" href="https://github.com/DhaaankMK/DhaaankMK-VR-Hub/releases/latest/download/DhaaankMK-VR.apk" download>Baixar o app</a><a class="btn v" href="#mods">Ver os mods</a></div></div><img class="arte" src="Assets/headset.svg" alt="Headset de celular com a tela dividida em duas lentes"></div><div class="duo" style="margin-top:28px"><div class="caixa"><h3>Sem headset dedicado</h3><p>Feito para Shinecon G10, Google Cardboard e similares.</p></div><div class="caixa"><h3>Imagem lado a lado</h3><p>Uma metade para cada olho, com lentes ajustáveis no menu do jogo.</p></div><div class="caixa"><h3>Cabeça, mouse ou os dois</h3><p>Head tracking pelo giroscópio, mouse ou modo híbrido experimental.</p></div></div></section>
-<section id="app" hidden><h2>O app principal</h2><div class="app" id="cartaoApp"></div><div class="duo" style="margin-top:20px"><div class="caixa"><h3>Giroscópio</h3><p>Envia o movimento da cabeça para o mod no PC. É opcional, mas importante.</p></div><div class="caixa"><h3>Mãos (experimental)</h3><p>Na aba Mãos, a câmera lê seus dedos. Use boa iluminação e mostre a mão inteira.</p></div><div class="caixa"><h3>Onde roda</h3><p>Android, na mesma rede do PC. O Moonlight vem da Google Play.</p></div></div></section>
-<section id="mods" hidden><h2>Mods</h2><input id="busca" type="search" placeholder="Buscar mod ou jogo" aria-label="Buscar mod ou jogo"><div id="lista" aria-live="polite">Carregando os mods…</div></section>
-<section id="instalar" hidden><h2>Como instalar</h2><ol><li>Instale o <a href="https://github.com/LizardByte/Sunshine/releases">Sunshine</a> no PC, crie usuário e senha e deixe em 1080p.</li><li>Instale o Moonlight Game Streaming no celular e pareie com o código PIN, na mesma rede.</li><li>No Moonlight, use resolução 1080p e ative “Esticar vídeo para tela cheia”.</li><li>Na aba <a href="#mods">Mods</a>, veja os requisitos do mod do seu jogo, baixe e siga a instrução dele.</li><li>Instale o DhaaankMK-VR (opcional), conecte ao PC e encaixe o celular no headset.</li></ol></section>
-<section id="controles" hidden><div class="duo"><div><h2>Teclas</h2><p class="sub">As mesmas em todos os mods.</p><p><kbd>F7</kbd>Liga/desliga o Hand Tracking (experimental)</p><p><kbd>F8</kbd>Centraliza a câmera</p><p><kbd>F9</kbd>Alterna entre mouse e head tracking (começa no head tracking)</p><p><kbd>F10</kbd>Modo híbrido: mouse e cabeça juntos (experimental)</p></div><div><h2>Lentes (Shinecon G10)</h2><table><tr><td>FOV vertical</td><td>90</td></tr><tr><td>Distância tela-lente (mm)</td><td>60</td></tr><tr><td>Área visível da lente (%)</td><td>100</td></tr><tr><td>Centro horizontal</td><td>0.1</td></tr><tr><td>Centro vertical</td><td>-0.02</td></tr><tr><td>Margem lateral externa</td><td>0.02</td></tr><tr><td>Separação no centro</td><td>0</td></tr><tr><td>Escala da janela (%)</td><td>100</td></tr><tr><td>Margem vertical (%)</td><td>2.5</td></tr><tr><td>Intensidade da máscara</td><td>1.5</td></tr></table></div></div></section>
-<section id="ajuda" hidden><h2>Ajuda</h2><details><summary>Preciso do app?</summary><p>Não é obrigatório. Sem ele você controla a câmera pelo mouse.</p></details><details><summary>O app não encontra o PC</summary><p>Confira se os dois estão na mesma rede e libere o jogo no Firewall do Windows (rede privada).</p></details><details><summary>Aparecem barras pretas</summary><p>No Moonlight, use 1080p e ative esticar para tela cheia.</p></details><details><summary>A visão saiu do centro</summary><p>Olhe para a frente e aperte F8.</p></details><details><summary>Mapas muito escuros</summary><p>Aumente o brilho do celular e desative o modo noturno.</p></details></section>
-<section id="licenca" hidden><h2>Licença DUMP-L</h2><p class="sub">Não é open source. Você pode ler o código e usar o mod e o app para uso pessoal. Não pode modificar, republicar em outro nome, tirar os créditos nem vender. Valem os termos completos abaixo.</p><pre id="lic">Carregando… <a href="LICENSE.txt">abrir a licença</a></pre></section>
+.mod,.painel,.fluxo div,details{transition:transform .2s,box-shadow .2s,border-color .2s}
+.mod:hover,.painel:hover,details:hover{border-color:var(--neon);box-shadow:0 0 34px #c855ff55}
+.fluxo div:hover{transform:translateY(-8px)}
+kbd{animation:tecla 2s ease-in-out infinite}@keyframes tecla{50%{box-shadow:0 0 16px var(--neon)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.destaque{border:2px solid #ffd54a;background:#ffd54a1a;color:#ffe9a3;border-radius:16px;padding:14px 18px;font-weight:700;margin-bottom:22px;box-shadow:0 0 24px #ffd54a44}
+#manut{text-align:center;font:800 1rem Unbounded,sans-serif;color:#180a00;padding:8px;background:repeating-linear-gradient(45deg,#ffd54a 0 22px,#ffb300 22px 44px);background-size:200% 100%;animation:obra 8s linear infinite}#manut[hidden]{display:none}
+@keyframes obra{to{background-position:-124.45px 0}}
+</style></head><body>
+<header><div id="manut" role="status" hidden>🚧 Em Manutenção! 🚧</div><nav class="w"><a class="marca" href="#inicio"><img src="Assets/nyvora.png" alt="">Nyvora</a><a href="#inicio">Início</a><a href="#app">App</a><a href="#mods">Mods</a><a href="#instalar">Instalar</a><a href="#controles">Controles</a><a href="#ajuda">Ajuda</a></nav></header>
+<canvas id="ceu" aria-hidden="true"></canvas><div class="chao" aria-hidden="true"></div>
+<main class="w">
+<section id="inicio"><div class="hero"><div><h1>Seu celular vira um headset de VR</h1>
+<p class="sub">O PC roda o jogo, a imagem chega lado a lado no celular e o movimento da sua cabeça volta para o jogo.</p>
+<a class="btn" href="#app">Baixar o app</a><a class="btn v" href="#mods">Ver os mods</a></div>
+<div class="emblema"><i></i><i></i><img src="Assets/nyvora.png" alt="Nyvi, o pinguim emblema da Nyvora"></div></div>
+<div class="fluxo"><div><h3>No PC</h3><p>Nosso programa utiliza os nossos mods para dividir as telas.</p></div><div><h3>No celular</h3><p>Sunshine e nosso aplicativo mobile levam a imagem até o celular no headset VR.</p></div><div><h3>De volta ao jogo</h3><p>O app envia o giroscópio e, se quiser, as suas mãos.</p></div></div>
+</section>
+<section id="app"><h2>O app</h2><div class="painel"><h3 id="appNome">Nyvora Mobile</h3><p class="suave">O aplicativo da Nyvora para o seu celular. Android 8 ou mais novo.</p><br>
+<a class="btn" id="appBtn" href="https://github.com/DhaaankMK/Nyvora-Website/releases/download/Mobile/Nyvora.apk">Baixar o .apk</a></div></section>
+<section id="mods"><h2>Mods</h2><p class="destaque">⚠️ Os mods foram testados apenas no Shinecon G10.</p><div class="mods" id="lista">Carregando os mods…</div></section>
+<section id="instalar"><h2>Como instalar</h2>
+<div class="nyvi"><img src="Assets/nyvora.png" alt=""><p>Instalar só o mod não basta: configure o Sunshine e o Moonlight também!</p></div>
+<ol><li>Instale o mod no jogo, com o carregador certo (veja o cartão dele).</li><li>Instale o <a href="https://github.com/LizardByte/Sunshine/releases">Sunshine</a> no PC, abra <code>https://localhost:47990</code> e crie o login.</li><li>Instale o Moonlight no celular, adicione o PC e digite o PIN.</li><li>Transmita o Desktop e abra o jogo em tela cheia.</li><li>Opcional: abra o app, conecte e encaixe o celular no headset.</li></ol></section>
+<section id="controles"><h2>Controles e lentes</h2><p class="destaque">⚠️ Os mods foram testados apenas no Shinecon G10.</p><div class="mods"><div class="painel"><p><kbd>F7</kbd>Mãos (experimental)</p><br><p><kbd>F8</kbd>Centralizar</p><br><p><kbd>F9</kbd>Mouse ou cabeça</p><br><p><kbd>F10</kbd>Híbrido (experimental)</p></div>
+<div class="painel"><h3>Shinecon G10</h3><table><tr><td>FOV vertical</td><td>90</td></tr><tr><td>Distância tela-lente (mm)</td><td>60</td></tr><tr><td>Área visível (%)</td><td>100</td></tr><tr><td>Centro horizontal</td><td>0.1</td></tr><tr><td>Centro vertical</td><td>-0.02</td></tr><tr><td>Margem lateral externa</td><td>0.02</td></tr><tr><td>Separação no centro</td><td>0</td></tr><tr><td>Escala da janela (%)</td><td>100</td></tr><tr><td>Margem vertical (%)</td><td>2.5</td></tr><tr><td>Intensidade da máscara</td><td>1.5</td></tr></table></div></div></section>
+<section id="ajuda"><h2>Ajuda</h2>
+<details><summary>Preciso do app?</summary><p>Não é obrigatório. Sem ele, você controla a câmera pelo mouse.</p></details>
+<details><summary>O app não encontra o PC</summary><p>Use a mesma rede e libere as portas UDP 4242 e 4243 no firewall (rede privada). Também dá para digitar o IP.</p></details>
+<details><summary>Atraso ou travadas</summary><p>Aproxime-se do roteador, prefira Wi-Fi de 5 GHz e o PC no cabo.</p></details>
+<details><summary>Imagem dupla ou barras pretas</summary><p>Ajuste as lentes no menu do mod e ative “Esticar vídeo para tela cheia” no Moonlight, em 1080p.</p></details>
+<details><summary>A visão saiu do centro</summary><p>Olhe para a frente e aperte F8.</p></details>
+<details id="licenca"><summary>Licença DUMP-L</summary><p>Não é open source. Valem os termos completos.</p><pre id="lic"><a href="LICENSE.txt">Abrir a licença</a></pre></details></section>
 </main>
-<footer><div class="redes"><a href="https://github.com/DhaaankMK"><i class="fa-brands fa-github fa-2x"></i>GitHub</a><a href="https://www.youtube.com/@DhaaankMK"><i class="fa-brands fa-youtube fa-2x"></i>YouTube</a></div>Feito por DhaaankMK. Projeto independente, sem ligação com os criadores dos jogos.</footer>
-</div>
+<footer class="w"><p><a href="https://github.com/DhaaankMK">GitHub</a> &nbsp; <a href="https://www.youtube.com/@DhaaankMK">YouTube</a></p><p>Feito por DhaaankMK. Projeto independente, sem ligação com os criadores dos jogos.</p></footer>
 <script>
-const $=id=>document.getElementById(id);
-const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let mods=[];
-function desenhar(){
-  const q=$("busca").value.toLowerCase();
-  const l=mods.filter(m=>(m.nome+" "+m.jogo).toLowerCase().includes(q));
-  $("lista").innerHTML=l.map(m=>`<article class="mod"><div>
-${m.imagem?`<img class="arte" src="${esc(m.imagem)}" alt="Imagem do mod ${esc(m.nome)}">`:""}
-<h3>${esc(m.nome)}</h3><p class="meta">${esc(m.jogo)}, versão ${esc(m.versao)}. ${esc(m.status)}</p>
-<p>${esc(m.descricao)}</p><ul class="req">${(m.requisitos||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
-<div><p>${esc(m.instalar)}</p><p>${Object.entries(m.atalhos||{}).map(([k,v])=>`<kbd>${esc(k)}</kbd>${esc(v)}<br>`).join("")}</p>
-<div class="acoes">${m.arquivo?`<a class="btn" href="${esc(m.arquivo)}" download>Download (${esc(m.tamanho)})</a>`:""}
-${m.pagina?`<a class="btn v" href="${esc(m.pagina)}">Ver no GitHub</a>`:""}</div></div></article>`).join("")||"<p>Nenhum mod com esse nome.</p>";
-}
-fetch("mods.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  const a=d.app;
-  $("cartaoApp").innerHTML=`<div><h3>${esc(a.nome)} ${esc(a.versao)}</h3><p>${esc(a.descricao)}</p></div><a class="btn" href="${esc(a.arquivo)}" download>Download (${esc(a.tamanho)})</a>`;
-  mods=d.mods;desenhar();
-}).catch(()=>{
-  $("lista").textContent="Não foi possível ler o mods.json. Abra o site pelo GitHub Pages ou um servidor local e confira as vírgulas do arquivo.";
-  $("cartaoApp").innerHTML='<a class="btn" href="https://github.com/DhaaankMK/DhaaankMK-VR-Hub/releases/latest/download/DhaaankMK-VR.apk" download>Download do app</a>';
-});
-$("busca").oninput=desenhar;
-const ids=[...document.querySelectorAll("main section")].map(s=>s.id);
-function aba(){const h=location.hash.slice(1),id=ids.includes(h)?h:"inicio";
-ids.forEach(i=>$(i).hidden=i!==id);
-document.querySelectorAll(".aba").forEach(a=>a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-scrollTo(0,0)}
-addEventListener("hashchange",aba);aba();
+const $=i=>document.getElementById(i),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("mods.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+const a=d.app;$("manut").hidden=d.manutencao!==true;$("appNome").textContent=(a.nome+" "+(a.versao||"")).trim();$("appBtn").href=a.arquivo;
+$("lista").innerHTML=d.mods.map(m=>`<article class="mod"><img src="${esc(m.imagem)}" alt="" loading="lazy"><h3>${esc(m.nome)}</h3><p class="suave">${esc(m.jogo)}, versão ${esc(m.versao)}</p><p>${esc(m.descricao)}</p><ul class="tags">${m.requisitos.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><p>${esc(m.instalar)}</p><div><a class="btn" href="${esc(m.arquivo)}" download>Baixar (${esc(m.tamanho)})</a><a class="btn v" href="${esc(m.pagina)}">Código</a></div></article>`).join("")
+}).catch(()=>$("lista").textContent="Não foi possível ler o mods.json. Abra pelo GitHub Pages ou por um servidor local.");
 fetch("LICENSE.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>$("lic").textContent=t).catch(()=>{});
-</script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
-</body>
-</html>
+
+const abas=[...document.querySelectorAll("main section")],calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function aba(){const h=location.hash.slice(1),id=h==="licenca"?"ajuda":abas.some(x=>x.id===h)?h:"inicio";
+abas.forEach(x=>x.hidden=x.id!==id);
+document.querySelectorAll("nav a:not(.marca)").forEach(a=>a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+if(h==="licenca")$("licenca").open=true;requestAnimationFrame(()=>scrollTo(0,0))}
+addEventListener("hashchange",aba);aba();
+const emb=document.querySelector(".emblema");
+emb.onclick=()=>{emb.classList.remove("pulo");void emb.offsetWidth;emb.classList.add("pulo")};
+if(!calmo){
+const c=$("ceu"),x=c.getContext("2d");let p=[];
+function medir(){c.width=innerWidth;c.height=innerHeight;p=Array.from({length:Math.min(90,innerWidth/12)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.5,v:Math.random()*.7+.2}))}
+function quadro(){x.clearRect(0,0,c.width,c.height);x.fillStyle="#d98cff";for(const s of p){s.y-=s.v;if(s.y<0)s.y=c.height;x.globalAlpha=s.r/2.5;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}requestAnimationFrame(quadro)}
+addEventListener("resize",medir);medir();quadro();
+addEventListener("pointermove",e=>{const card=e.target.closest(".mod,.painel");
+if(card&&e.pointerType==="mouse"){const r=card.getBoundingClientRect();card.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`;card.onpointerleave=()=>card.style.transform=""}
+emb.style.transform=`translate(${(e.clientX/innerWidth-.5)*18}px,${(e.clientY/innerHeight-.5)*18}px)`});
+}
+</script></body></html>
