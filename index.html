@@ -73,9 +73,45 @@ pre{white-space:pre-wrap;max-height:60vh;overflow:auto;background:var(--painel);
 .estrelas{position:fixed;inset:0;z-index:-1;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 90px 120px,#2ef2ff,transparent);background-size:160px 160px;animation:sobe 30s linear infinite}
 @keyframes sobe{to{background-position:0 -320px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.mod img.arte{max-width:260px}
+
+body{background:#07061a;background-image:radial-gradient(60vw 50vh at 10% 0,#3a1c8a55,transparent),radial-gradient(50vw 50vh at 100% 100%,#00a9c944,transparent);background-attachment:fixed}
+.grade{position:fixed;left:-50%;right:-50%;bottom:0;height:40vh;z-index:-1;pointer-events:none;opacity:.25;background:linear-gradient(var(--ciano) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,var(--ciano) 1px,transparent 1px) 0 0/60px 100%;transform:perspective(300px) rotateX(60deg);mask-image:linear-gradient(transparent,#000);animation:anda 3s linear infinite}
+@keyframes anda{to{background-position:0 40px,0 0}}
+.scan{position:fixed;left:0;right:0;top:0;height:2px;z-index:9;pointer-events:none;background:linear-gradient(90deg,transparent,var(--ciano),transparent);animation:scan 7s linear infinite;opacity:.6}
+@keyframes scan{to{transform:translateY(100vh)}}
+nav{background:#07061acc;backdrop-filter:blur(12px)}
+nav .aba{transition:.25s}
+nav .aba:hover{transform:translateY(-3px);text-shadow:0 0 12px var(--ciano)}
+h1{background:linear-gradient(90deg,#fff,var(--ciano),var(--rosa),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cor 8s linear infinite}
+@keyframes cor{to{background-position:300% 0}}
+.caixa,.app,.mod,pre,details{background:#ffffff0a;border:1px solid #2ef2ff33;border-radius:16px;backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.mod,details{padding:22px;margin-bottom:14px}
+.caixa:hover,.app:hover,.mod:hover,details:hover{transform:translateY(-6px);border-color:var(--ciano);box-shadow:0 0 30px #2ef2ff44}
+section:not([hidden]) :is(.caixa,.mod,details,li,tr,p){animation:entra .6s both}
+section:not([hidden]) :nth-child(2){animation-delay:.1s}
+section:not([hidden]) :nth-child(3){animation-delay:.2s}
+section:not([hidden]) :nth-child(n+4){animation-delay:.3s}
+@keyframes entra{from{opacity:0;translate:0 24px}}
+.hero img{animation:flutua 5s ease-in-out infinite}
+.mod img.arte{animation:flutua 5s ease-in-out infinite;box-shadow:0 0 28px #2ef2ff33}
+@keyframes flutua{50%{translate:0 -12px}}
+.btn{position:relative;overflow:hidden;transition:.25s}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 24px var(--ciano)}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:brilho 3s infinite}
+@keyframes brilho{60%,100%{left:140%}}
+kbd{animation:neon 2.5s ease-in-out infinite}
+@keyframes neon{50%{box-shadow:0 0 14px var(--ciano)}}
+.redes{display:flex;gap:16px;justify-content:center;margin-bottom:14px}
+.redes a{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:96px;padding:14px;border:1px solid #2ef2ff33;border-radius:16px;color:var(--texto);text-decoration:none;transition:.3s}
+.redes a:hover{color:var(--ciano);border-color:var(--ciano);transform:translateY(-6px);box-shadow:0 0 24px #2ef2ff55}
+.redes svg{height:32px;transition:transform .4s}
+.redes a:hover svg{transform:rotate(-10deg) scale(1.2)}
+footer{text-align:center}
 </style>
 </head>
 <body>
+<div class="grade"></div><div class="scan"></div>
 <div class="estrelas"></div>
 <div class="w">
 <nav><span class="marca">DhaaankMK</span><a class="aba" href="#inicio">Início</a><a class="aba" href="#app">App</a><a class="aba" href="#mods">Mods</a><a class="aba" href="#instalar">Instalar</a><a class="aba" href="#controles">Controles</a><a class="aba" href="#ajuda">Ajuda</a><a class="aba" href="#licenca">Licença</a><a href="https://github.com/DhaaankMK">GitHub</a><a href="https://www.youtube.com/@DhaaankMK">YouTube</a></nav>
@@ -83,12 +119,12 @@ pre{white-space:pre-wrap;max-height:60vh;overflow:auto;background:var(--painel);
 <section id="inicio"><div class="hero"><div><h1>Seu celular vira um headset de VR para o PC</h1><p class="sub">O PC roda o jogo, o Sunshine e o Moonlight levam a imagem ao celular e o app manda o movimento da cabeça de volta.</p><div class="acoes"><a class="btn" href="https://github.com/DhaaankMK/DhaaankMK-VR-Hub/releases/latest/download/DhaaankMK-VR.apk" download>Baixar o app</a><a class="btn v" href="#mods">Ver os mods</a></div></div><img class="arte" src="Assets/headset.svg" alt="Headset de celular com a tela dividida em duas lentes"></div><div class="duo" style="margin-top:28px"><div class="caixa"><h3>Sem headset dedicado</h3><p>Feito para Shinecon G10, Google Cardboard e similares.</p></div><div class="caixa"><h3>Imagem lado a lado</h3><p>Uma metade para cada olho, com lentes ajustáveis no menu do jogo.</p></div><div class="caixa"><h3>Cabeça, mouse ou os dois</h3><p>Head tracking pelo giroscópio, mouse ou modo híbrido experimental.</p></div></div></section>
 <section id="app" hidden><h2>O app principal</h2><div class="app" id="cartaoApp"></div><div class="duo" style="margin-top:20px"><div class="caixa"><h3>Giroscópio</h3><p>Envia o movimento da cabeça para o mod no PC. É opcional, mas importante.</p></div><div class="caixa"><h3>Mãos (experimental)</h3><p>Na aba Mãos, a câmera lê seus dedos. Use boa iluminação e mostre a mão inteira.</p></div><div class="caixa"><h3>Onde roda</h3><p>Android, na mesma rede do PC. O Moonlight vem da Google Play.</p></div></div></section>
 <section id="mods" hidden><h2>Mods</h2><input id="busca" type="search" placeholder="Buscar mod ou jogo" aria-label="Buscar mod ou jogo"><div id="lista" aria-live="polite">Carregando os mods…</div></section>
-<section id="instalar" hidden><h2>Como instalar (BONELAB)</h2><ol><li>Instale o <a href="https://github.com/LizardByte/Sunshine/releases">Sunshine</a> no PC, crie usuário e senha e deixe em 1080p.</li><li>Instale o Moonlight Game Streaming no celular e pareie com o código PIN, na mesma rede.</li><li>No Moonlight, use resolução 1080p e ative “Esticar vídeo para tela cheia”.</li><li>Instale MelonLoader, BoneLib e FlatPlayer no BONELAB.</li><li>Copie o BonelabMobileVR.dll para a pasta Mods do BONELAB.</li><li>Instale o DhaaankMK-VR (opcional), conecte ao PC e encaixe o celular no headset.</li></ol></section>
-<section id="controles" hidden><div class="duo"><div><h2>Teclas</h2><p><kbd>F7</kbd>Liga/desliga o Hand Tracking (experimental)</p><p><kbd>F8</kbd>Centraliza a câmera</p><p><kbd>F9</kbd>Alterna entre mouse e head tracking (começa no head tracking)</p><p><kbd>F10</kbd>Modo híbrido: mouse e cabeça juntos (experimental)</p></div><div><h2>Lentes (Shinecon G10)</h2><table><tr><td>FOV vertical</td><td>90</td></tr><tr><td>Distância tela-lente (mm)</td><td>60</td></tr><tr><td>Área visível da lente (%)</td><td>100</td></tr><tr><td>Centro horizontal</td><td>0.1</td></tr><tr><td>Centro vertical</td><td>-0.02</td></tr><tr><td>Margem lateral externa</td><td>0.02</td></tr><tr><td>Separação no centro</td><td>0</td></tr><tr><td>Escala da janela (%)</td><td>100</td></tr><tr><td>Margem vertical (%)</td><td>2.5</td></tr><tr><td>Intensidade da máscara</td><td>1.5</td></tr></table></div></div></section>
-<section id="ajuda" hidden><h2>Ajuda</h2><details><summary>Preciso do app?</summary><p>Não é obrigatório. Sem ele você controla a câmera pelo mouse.</p></details><details><summary>O app não encontra o PC</summary><p>Confira se os dois estão na mesma rede e libere o BONELAB no Firewall do Windows (rede privada).</p></details><details><summary>Aparecem barras pretas</summary><p>No Moonlight, use 1080p e ative esticar para tela cheia.</p></details><details><summary>A visão saiu do centro</summary><p>Olhe para a frente e aperte F8.</p></details><details><summary>Mapas muito escuros</summary><p>Aumente o brilho do celular e desative o modo noturno.</p></details><details><summary>O Fusion está baixando muitos mods</summary><p>Em Fusion, Settings, Downloading, desmarque Download Spawnables e Keep Downloaded Mods e reduza Max File Size e Max Level Size.</p></details></section>
+<section id="instalar" hidden><h2>Como instalar</h2><ol><li>Instale o <a href="https://github.com/LizardByte/Sunshine/releases">Sunshine</a> no PC, crie usuário e senha e deixe em 1080p.</li><li>Instale o Moonlight Game Streaming no celular e pareie com o código PIN, na mesma rede.</li><li>No Moonlight, use resolução 1080p e ative “Esticar vídeo para tela cheia”.</li><li>Na aba <a href="#mods">Mods</a>, veja os requisitos do mod do seu jogo, baixe e siga a instrução dele.</li><li>Instale o DhaaankMK-VR (opcional), conecte ao PC e encaixe o celular no headset.</li></ol></section>
+<section id="controles" hidden><div class="duo"><div><h2>Teclas</h2><p class="sub">As mesmas em todos os mods.</p><p><kbd>F7</kbd>Liga/desliga o Hand Tracking (experimental)</p><p><kbd>F8</kbd>Centraliza a câmera</p><p><kbd>F9</kbd>Alterna entre mouse e head tracking (começa no head tracking)</p><p><kbd>F10</kbd>Modo híbrido: mouse e cabeça juntos (experimental)</p></div><div><h2>Lentes (Shinecon G10)</h2><table><tr><td>FOV vertical</td><td>90</td></tr><tr><td>Distância tela-lente (mm)</td><td>60</td></tr><tr><td>Área visível da lente (%)</td><td>100</td></tr><tr><td>Centro horizontal</td><td>0.1</td></tr><tr><td>Centro vertical</td><td>-0.02</td></tr><tr><td>Margem lateral externa</td><td>0.02</td></tr><tr><td>Separação no centro</td><td>0</td></tr><tr><td>Escala da janela (%)</td><td>100</td></tr><tr><td>Margem vertical (%)</td><td>2.5</td></tr><tr><td>Intensidade da máscara</td><td>1.5</td></tr></table></div></div></section>
+<section id="ajuda" hidden><h2>Ajuda</h2><details><summary>Preciso do app?</summary><p>Não é obrigatório. Sem ele você controla a câmera pelo mouse.</p></details><details><summary>O app não encontra o PC</summary><p>Confira se os dois estão na mesma rede e libere o jogo no Firewall do Windows (rede privada).</p></details><details><summary>Aparecem barras pretas</summary><p>No Moonlight, use 1080p e ative esticar para tela cheia.</p></details><details><summary>A visão saiu do centro</summary><p>Olhe para a frente e aperte F8.</p></details><details><summary>Mapas muito escuros</summary><p>Aumente o brilho do celular e desative o modo noturno.</p></details></section>
 <section id="licenca" hidden><h2>Licença DUMP-L</h2><p class="sub">Não é open source. Você pode ler o código e usar o mod e o app para uso pessoal. Não pode modificar, republicar em outro nome, tirar os créditos nem vender. Valem os termos completos abaixo.</p><pre id="lic">Carregando… <a href="LICENSE.txt">abrir a licença</a></pre></section>
 </main>
-<footer>Feito por DhaaankMK. Baseado no FlatPlayer. Projeto independente, sem ligação com os criadores dos jogos.</footer>
+<footer><div class="redes"><a href="https://github.com/DhaaankMK"><i class="fa-brands fa-github fa-2x"></i>GitHub</a><a href="https://www.youtube.com/@DhaaankMK"><i class="fa-brands fa-youtube fa-2x"></i>YouTube</a></div>Feito por DhaaankMK. Projeto independente, sem ligação com os criadores dos jogos.</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -122,5 +158,7 @@ scrollTo(0,0)}
 addEventListener("hashchange",aba);aba();
 fetch("LICENSE.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>$("lic").textContent=t).catch(()=>{});
 </script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
       "descricao": "BONELAB no seu headset de celular, com a tela dividida para os dois olhos e movimento de cabeça.",
       "arquivo": "Assets/BonelabMobileVR.dll",
       "tamanho": "99 KB",
-      "imagem": "Assets/bonelab.svg",
+      "imagem": "Assets/bmvr.png",
       "requisitos": [
         "MelonLoader",
         "BoneLib",
@@ -24,12 +24,7 @@
         "Moonlight no celular"
       ],
       "instalar": "Coloque o .dll na pasta Mods do BONELAB.",
-      "atalhos": {
-        "F7": "Hand Tracking",
-        "F8": "Centralizar",
-        "F9": "Mouse ou cabeça",
-        "F10": "Modo híbrido"
-      },
+      "atalhos": {},
       "pagina": "https://github.com/DhaaankMK/Bonelab-Mobile-VR"
     },
     {
@@ -40,7 +35,7 @@
       "descricao": "Mod planejado para levar o Minecraft ao headset de celular.",
       "arquivo": "",
       "tamanho": "",
-      "imagem": "Assets/minecraft.svg",
+      "imagem": "Assets/mmvr.png",
       "requisitos": [
         "A definir"
       ],
